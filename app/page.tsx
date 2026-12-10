@@ -6,7 +6,7 @@ export default async function Home() {
   const projects = await getPublishedProjects();
   return <main className="home-v2">
     <header className="nav-v2 shell">
-      <Link className="wordmark" href="/"><span className="wordmark-icon"><Command size={17}/></span> codefolio<span className="wordmark-period">.</span></Link>
+      <Link className="wordmark" href="/"><span className="wordmark-icon"><Command size={17}/></span><span className="wordmark-name">codefolio<span className="wordmark-period">.</span></span></Link>
       <div className="nav-links"><a href="#work">Work</a><a href="#about">About</a><Link className="nav-admin" href="/admin">Private studio <ArrowUpRight size={14}/></Link></div>
     </header>
     <section className="hero-v2">
@@ -19,7 +19,7 @@ export default async function Home() {
         <div className="hero-v2-art" aria-hidden="true">
           <div className="hero-art-top"><span>CF / 2026</span><span>MADE WITH CURIOSITY</span></div>
           <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-orbit orbit-three"/>
-          <div className="hero-art-core"><span>C</span><i/></div>
+          <div className="hero-art-core"><span className="hero-core-letter">C<span className="hero-core-period">.</span></span></div>
           <div className="hero-art-stamp">IDEAS<br/>INTO<br/><em>REALITY</em></div>
           <div className="hero-art-bottom"><span>DESIGN · CODE · EXPERIMENT</span><span>A WORK IN PROGRESS</span></div>
         </div>
@@ -37,6 +37,6 @@ export default async function Home() {
       <div className="work-v2-foot"><span>THE NEXT IDEA IS ALWAYS IN PROGRESS.</span><span>{String(projects.length).padStart(2,"0")} ITEMS IN THE INDEX</span></div>
     </div></section>
     <section className="about-v2" id="about"><div className="shell about-v2-inner"><div className="about-v2-side"><span className="about-v2-mark"><Sparkles size={18}/></span><span className="eyebrow">A LITTLE ABOUT THIS PLACE</span></div><div className="about-v2-main"><h2>Curiosity is<br/>a <em>starting point.</em></h2><div className="about-v2-copy"><p>This is a growing collection of things made out of curiosity. Small experiments, ambitious ideas and projects that started with a simple question: what if?</p><p>Some are polished, some are works in progress. All of them are part of the process of learning by making.</p><a className="about-v2-link" href="#work">BACK TO THE WORK <ArrowRight size={15}/></a></div></div></div></section>
-    <footer className="footer-v2"><div className="shell footer-v2-inner"><Link className="wordmark" href="/"><span className="wordmark-icon"><Command size={17}/></span> codefolio<span className="wordmark-period">.</span></Link><span>AN ONGOING COLLECTION OF THINGS MADE.</span><a href="https://github.com/art-ship-it/Codefolio" target="_blank" rel="noreferrer">GITHUB <Github size={14}/></a><span>© 2026</span></div></footer>
+    <footer className="footer-v2"><div className="shell footer-v2-inner"><Link className="wordmark" href="/"><span className="wordmark-icon"><Command size={17}/></span><span className="wordmark-name">codefolio<span className="wordmark-period">.</span></span></Link><span>AN ONGOING COLLECTION OF THINGS MADE.</span><a href="https://github.com/art-ship-it/Codefolio" target="_blank" rel="noreferrer">GITHUB <Github size={14}/></a><span>© 2026</span></div></footer>
   </main>;
 }
