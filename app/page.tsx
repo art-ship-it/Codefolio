@@ -1,42 +1,43 @@
 import Link from "next/link";
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Command, Github, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Command, Github, MoveUpRight } from "lucide-react";
 import { getPublishedProjects } from "@/lib/projects";
 
 export default async function Home() {
   const projects = await getPublishedProjects();
-  return <main className="home-v2">
-    <header className="nav-v2 shell">
-      <Link className="wordmark" href="/"><span className="wordmark-icon"><Command size={17}/></span><span className="wordmark-name">codefolio<span className="wordmark-period">.</span></span></Link>
-      <div className="nav-links"><a href="#work">Work</a><a href="#about">About</a><Link className="nav-admin" href="/admin">Private studio <ArrowUpRight size={14}/></Link></div>
+  return <main className="folio">
+    <header className="folio-nav">
+      <Link className="folio-brand" href="/" aria-label="Codefolio home"><span className="folio-brand-mark"><Command size={19}/></span><span>codefolio<span className="folio-period">.</span></span></Link>
+      <span className="folio-nav-note">INDEPENDENT DIGITAL PORTFOLIO <i/></span>
+      <nav><a href="#work">Selected work</a><a href="#about">About</a><Link href="/admin" className="folio-admin">Studio <ArrowUpRight size={14}/></Link></nav>
     </header>
-    <section className="hero-v2">
-      <div className="hero-v2-inner shell">
-        <div className="hero-v2-copy">
-          <div className="hero-kicker"><span className="status-dot"/> INDEPENDENT CREATIVE PORTFOLIO <span className="kicker-year">NO. 001</span></div>
-          <h1>A collection<br/>of things <em>I've</em><br/>created<span className="accent-dot">.</span></h1>
-          <div className="hero-v2-bottom"><p>An independent portfolio showcasing projects, experiments and ideas brought to life.</p><a className="hero-scroll" href="#work"><span>EXPLORE THE WORK</span><span className="hero-scroll-icon"><ArrowDown size={17}/></span></a></div>
+
+    <section className="folio-hero">
+      <div className="folio-hero-grain"/>
+      <div className="folio-hero-inner">
+        <div className="folio-eyebrow"><span>PORTFOLIO / 2026</span><span>CURIOUS BY NATURE. BUILT BY HAND.</span></div>
+        <h1>Ideas made<br/><em>into</em> something<span className="folio-accent">.</span></h1>
+        <div className="folio-hero-bottom">
+          <p>A collection of things I've created.<br/>Projects, experiments and ideas brought to life.</p>
+          <a href="#work" className="folio-discover"><span>DISCOVER THE WORK</span><span className="folio-discover-icon"><ArrowDownRight size={19}/></span></a>
         </div>
-        <div className="hero-v2-art" aria-hidden="true">
-          <div className="hero-art-top"><span>CF / 2026</span><span>MADE WITH CURIOSITY</span></div>
-          <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-orbit orbit-three"/>
-          <div className="hero-art-core"><span className="hero-core-command">⌘</span></div>
-          <div className="hero-art-stamp">IDEAS<br/>INTO<br/><em>REALITY</em></div>
-          <div className="hero-art-bottom"><span>DESIGN · CODE · EXPERIMENT</span><span>A WORK IN PROGRESS</span></div>
-        </div>
+        <div className="folio-orbit-art" aria-hidden="true"><div className="folio-orbit orbit-a"/><div className="folio-orbit orbit-b"/><div className="folio-orbit orbit-c"/><div className="folio-command"><Command size={83} strokeWidth={1.1}/></div><span className="folio-orbit-caption">THINK / MAKE / REPEAT</span></div>
+        <div className="folio-hero-index"><span>01 — AN ONGOING COLLECTION</span><span>SCROLL TO EXPLORE ↓</span></div>
       </div>
-      <div className="hero-v2-index shell"><span>01 — A PERSONAL ARCHIVE</span><span>SCROLL TO DISCOVER <ArrowDownRight size={13}/></span></div>
     </section>
-    <section className="work-v2" id="work"><div className="shell">
-      <div className="work-v2-heading"><div><span className="eyebrow">A SELECTION OF RECENT WORK</span><h2>Made so far<span className="accent-dot">.</span></h2></div><span className="work-v2-count">INDEX / {String(projects.length).padStart(2,"0")}</span></div>
-      {projects.length===0?<div className="work-v2-empty"><span className="empty-symbol">✳</span><div><span className="eyebrow">THE COLLECTION IS TAKING SHAPE</span><h3>Something interesting<br/><em>is on its way.</em></h3><p>Projects will appear here as they are finished and ready to share.</p></div><span className="empty-index">COMING SOON / 001</span></div>:<div className="work-v2-grid">{projects.map((project,index)=><article className="work-v2-card" key={project.id}>
-        <Link href={`/projects/${project.slug}`} className={`work-v2-art art-tone-${index%4}`} aria-label={`View ${project.title}`}>
-          <span className="work-art-index">PROJECT / {String(index+1).padStart(2,"0")}</span><span className="work-art-symbol">{project.title.slice(0,1)}</span><span className="work-art-category">{project.category.toUpperCase()}</span><span className="work-art-arrow"><ArrowUpRight size={20}/></span><span className="work-art-lines"/>
+
+    <section className="folio-work" id="work">
+      <div className="folio-section-head"><div><span className="folio-label">01 / THE COLLECTION</span><h2>Selected work<span className="folio-accent">.</span></h2></div><p>A growing archive of projects<br/>and things made along the way.</p></div>
+      {projects.length===0 ? <div className="folio-empty"><span className="folio-empty-number">001</span><div><span className="folio-label">THE FIRST CHAPTER</span><h3>Good things<br/><em>take shape.</em></h3><p>Projects will appear here as they are finished and ready to share.</p></div><span className="folio-empty-note">WORK IN PROGRESS ↗</span></div> : <div className="folio-project-grid">{projects.map((project,index)=><article className="folio-project" key={project.id}>
+        <Link href={`/projects/${project.slug}`} className={`folio-project-art folio-art-${index%4}`} aria-label={`Explore ${project.title}`}>
+          <span className="folio-project-number">0{index+1} / PROJECT</span><span className="folio-project-glyph">{project.title.slice(0,1)}</span><span className="folio-project-type">{project.category}</span><span className="folio-project-open"><MoveUpRight size={19}/></span><span className="folio-art-orbit"/>
         </Link>
-        <div className="work-v2-meta"><span>{project.category}</span><span>{project.year}</span></div><h3><Link href={`/projects/${project.slug}`}>{project.title}</Link></h3><p>{project.summary}</p>
+        <div className="folio-project-meta"><span>{project.category}</span><span>{project.year}</span></div><h3><Link href={`/projects/${project.slug}`}>{project.title}<ArrowUpRight size={17}/></Link></h3><p>{project.summary}</p>
       </article>)}</div>}
-      <div className="work-v2-foot"><span>THE NEXT IDEA IS ALWAYS IN PROGRESS.</span><span>{String(projects.length).padStart(2,"0")} ITEMS IN THE INDEX</span></div>
-    </div></section>
-    <section className="about-v2" id="about"><div className="shell about-v2-inner"><div className="about-v2-side"><span className="about-v2-mark"><Sparkles size={18}/></span><span className="eyebrow">A LITTLE ABOUT THIS PLACE</span></div><div className="about-v2-main"><h2>Curiosity is<br/>a <em>starting point.</em></h2><div className="about-v2-copy"><p>This is a growing collection of things made out of curiosity. Small experiments, ambitious ideas and projects that started with a simple question: what if?</p><p>Some are polished, some are works in progress. All of them are part of the process of learning by making.</p><a className="about-v2-link" href="#work">BACK TO THE WORK <ArrowRight size={15}/></a></div></div></div></section>
-    <footer className="footer-v2"><div className="shell footer-v2-inner"><Link className="wordmark" href="/"><span className="wordmark-icon"><Command size={17}/></span><span className="wordmark-name">codefolio<span className="wordmark-period">.</span></span></Link><span>AN ONGOING COLLECTION OF THINGS MADE.</span><a href="https://github.com/art-ship-it/Codefolio" target="_blank" rel="noreferrer">GITHUB <Github size={14}/></a><span>© 2026</span></div></footer>
+      <div className="folio-work-foot"><span>{String(projects.length).padStart(2,"0")} PROJECTS IN THE INDEX</span><span>MORE TO COME. ALWAYS.</span></div>
+    </section>
+
+    <section className="folio-about" id="about"><div className="folio-about-top"><span className="folio-label">02 / THE THINKING</span><span>MADE WITH CURIOSITY <Command size={14}/></span></div><div className="folio-about-content"><h2>Not just finished things.<br/><em>Everything in between.</em></h2><div><p>This is a personal collection of work shaped by curiosity. Small experiments, ambitious ideas and projects that began with a question and grew into something real.</p><p>Some are polished. Some are still evolving. Every one of them is part of the process of learning by making.</p><a href="#work" className="folio-text-link">BACK TO THE COLLECTION <ArrowUpRight size={15}/></a></div></div></section>
+
+    <footer className="folio-footer"><Link className="folio-brand" href="/"><span className="folio-brand-mark"><Command size={18}/></span><span>codefolio<span className="folio-period">.</span></span></Link><span>AN ONGOING COLLECTION OF THINGS MADE.</span><a href="https://github.com/art-ship-it/Codefolio" target="_blank" rel="noreferrer">GITHUB <Github size={15}/></a><span>© 2026</span></footer>
   </main>;
 }
