@@ -19,7 +19,7 @@ export default async function Home() {
         <div className="hero-v2-art" aria-hidden="true">
           <div className="hero-art-top"><span>CF / 2026</span><span>MADE WITH CURIOSITY</span></div>
           <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-orbit orbit-three"/>
-          <div className="hero-art-core"><span className="hero-core-letter">C<span className="hero-core-period">.</span></span></div>
+          <div className="hero-art-core"><span className="hero-core-command">⌘</span></div>
           <div className="hero-art-stamp">IDEAS<br/>INTO<br/><em>REALITY</em></div>
           <div className="hero-art-bottom"><span>DESIGN · CODE · EXPERIMENT</span><span>A WORK IN PROGRESS</span></div>
         </div>
