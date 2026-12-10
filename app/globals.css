@@ -244,3 +244,20 @@ a{color:inherit;text-decoration:none}
 .footer-v2-inner>span,.footer-v2-inner>a:last-of-type{font:8px var(--mono);letter-spacing:.8px;color:#99968d;display:flex;align-items:center;gap:7px}
 @media(max-width:850px){.hero-v2-inner{grid-template-columns:1fr .8fr;gap:10px}.hero-v2 h1{font-size:clamp(60px,8.5vw,90px);letter-spacing:-5px}.hero-v2-art{transform:scale(.82);transform-origin:center}.about-v2-inner{grid-template-columns:1fr;gap:40px}.about-v2-main{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.nav-v2{height:70px}.hero-v2-inner{display:block;padding-top:83px;padding-bottom:45px}.hero-v2 h1{font-size:clamp(59px,13vw,88px);letter-spacing:-4px;margin:42px 0 32px}.hero-v2-bottom{align-items:flex-start;flex-direction:column}.hero-v2-art{height:320px;transform:scale(.78);margin:18px -20px -5px}.hero-art-top{top:0}.hero-art-bottom{bottom:0}.hero-v2-index{font-size:7px}.work-v2{padding:70px 0 60px}.work-v2-heading h2{font-size:42px}.work-v2-empty{grid-template-columns:50px 1fr;gap:15px;padding:35px 0}.empty-symbol{font-size:44px}.empty-index{grid-column:2;text-align:left;padding:0}.work-v2-grid{grid-template-columns:1fr;gap:38px}.work-v2-art{height:300px}.work-v2-foot{font-size:7px;gap:12px}.about-v2{padding:70px 0}.about-v2-main{grid-template-columns:1fr;gap:28px}.about-v2-main h2{font-size:56px}.footer-v2-inner{flex-wrap:wrap}.footer-v2-inner>span:nth-of-type(1){display:none}}
+
+
+/* Wordmark punctuation and animated monogram */
+.wordmark{gap:9px;white-space:nowrap}
+.wordmark-name{display:inline-flex;align-items:baseline;gap:0;letter-spacing:-1px}
+.wordmark-period{display:inline-block;margin:0;padding:0;line-height:1;color:var(--orange);letter-spacing:0}
+.hero-art-core{isolation:isolate}
+.hero-art-core .hero-core-letter{display:inline-flex;align-items:baseline;justify-content:center;font:italic 130px/1 var(--serif);color:#20211f;margin:0;letter-spacing:-.09em}
+.hero-art-core .hero-core-period{display:inline-block;font:italic 76px/.8 var(--serif);color:#20211f;margin-left:-.08em;transform:translateY(-.02em);letter-spacing:0}
+.hero-orbit{will-change:transform;transform-origin:50% 50%}
+.hero-orbit.orbit-one{animation:codefolio-orbit-one 24s linear infinite}
+.hero-orbit.orbit-two{animation:codefolio-orbit-two 32s linear infinite}
+.hero-orbit.orbit-three{animation:codefolio-orbit-three 48s linear infinite}
+@keyframes codefolio-orbit-one{from{transform:rotate(-28deg)}to{transform:rotate(332deg)}}
+@keyframes codefolio-orbit-two{from{transform:rotate(37deg)}to{transform:rotate(-323deg)}}
+@keyframes codefolio-orbit-three{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.hero-orbit.orbit-one,.hero-orbit.orbit-two,.hero-orbit.orbit-three{animation:none}}
