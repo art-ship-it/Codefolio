@@ -15,6 +15,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <span className="eyebrow">{project.category} / {project.year}</span>
       <h1>{project.title}<span className="accent-dot">.</span></h1>
       <p className="detail-summary">{project.summary}</p>
+      {project.assets && project.assets.length > 0 && <section className="detail-project-assets" aria-label="Project images">{project.assets.map((src, index) => <figure key={src}><img src={src} alt={`${project.title} project image ${index + 1}`}/></figure>)}</section>}
       <div className="detail-rule"/>
       <div className="detail-description">{project.description.split("\n").map((line, i) => <p key={i}>{line}</p>)}</div>
       {project.technologies.length > 0 && <div className="detail-tags">{project.technologies.map(t => <span key={t}>{t}</span>)}</div>}
