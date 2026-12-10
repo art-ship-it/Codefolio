@@ -175,7 +175,8 @@ export default function AdminStudio() {
     setUploadingImages(false);
     if (added) setMessage(added + " project image(s) uploaded. Save the project to add them to its gallery.");
   }
-\n  async function detectRepository() {
+
+  async function detectRepository() {
     const match = form.repository.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
     if (!match) { setMessage("Enter a valid public GitHub repository URL first."); return; }
     setDetectingRepo(true);
