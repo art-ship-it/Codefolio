@@ -1,0 +1,11 @@
+import { getPublishedProjects } from "@/lib/projects";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+export const dynamicParams = true;
+export default async function ProjectPage({params}:{params:Promise<{slug:string}>}) {
+  const {slug}=await params;
+  const project=(await getPublishedProjects()).find(item=>item.slug===slug);
+  if(!project)notFound();
+  return <main className="detail-page"><nav className="nav shell"><Link className="wordmark" href="/"><span className="wordmark-icon">C</span> codefolio<span className="wordmark-period">.</span></Link><Link href="/#work" className="detail-back"><ArrowLeft size={14}/> ALL PROJECTS</Link></nav><article className="detail-content"><span className="eyebrow">{project.category} / {project.year}</span><h1>{project.title}<span className="accent-dot">.</span></h1><p className="detail-summary">{project.summary}</p><div className="detail-rule"/><div className="detail-description">{project.description.split("\n").map((line,i)=><p key={i}>{line}</p>)}</div>{project.technologies.length>0&&<div className="detail-tags">{project.technologies.map(t=><span key={t}>{t}</span>)}</div>}{project.code&&<pre className="code-sample"><code>{project.code}</code></pre>}<div className="detail-actions">{project.url&&<a href={project.url} target="_blank" rel="noreferrer">VISIT PROJECT <ArrowUpRight size={15}/></a>}{project.repository&&<a href={project.repository} target="_blank" rel="noreferrer">SOURCE CODE <Github size={15}/></a>}</div></article></main>;
+}
