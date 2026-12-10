@@ -68,7 +68,8 @@ export default function AdminStudio() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [sourceFiles, setSourceFiles] = useState<SourceFile[]>([]);
-  const [assetPaths, setAssetPaths] = useState<string[]>([]);\n  const [uploadingImages, setUploadingImages] = useState(false);
+  const [assetPaths, setAssetPaths] = useState<string[]>([]);
+  const [uploadingImages, setUploadingImages] = useState(false);
   const [selectedFile, setSelectedFile] = useState("");
   const [detectingRepo, setDetectingRepo] = useState(false);
   const router = useRouter();
