@@ -1,7 +1,7 @@
 import { getPublishedProjects } from "@/lib/projects";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Github, Command } from "lucide-react";
 import ShootTheFruit from "@/components/shoot-the-fruit";
 
 export const dynamicParams = true;
@@ -11,7 +11,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = (await getPublishedProjects()).find(item => item.slug === slug);
   if (!project) notFound();
   return <main className="detail-page">
-    <nav className="nav shell"><Link className="wordmark" href="/"><span className="wordmark-icon">C</span> codefolio<span className="wordmark-period">.</span></Link><Link href="/#work" className="detail-back"><ArrowLeft size={14}/> ALL PROJECTS</Link></nav>
+    <nav className="nav shell"><Link className="folio-brand" href="/" aria-label="Codefolio home"><span className="folio-brand-mark"><Command size={19}/></span><span>codefolio<span className="folio-period">.</span></span></Link><Link href="/#work" className="detail-back"><ArrowLeft size={14}/> ALL PROJECTS</Link></nav>
     <article className="detail-content">
       <span className="eyebrow">{project.category} / {project.year}</span>
       <h1>{project.title}<span className="accent-dot">.</span></h1>
