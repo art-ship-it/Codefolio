@@ -45,6 +45,7 @@ function normalise(body: Record<string, unknown>, existing?: Project): Project {
     repository: String(body.repository ?? existing?.repository ?? "").slice(0, 500),
     technologies: Array.isArray(body.technologies) ? body.technologies.map(String).slice(0, 20) : existing?.technologies || [],
     code, showCode,
+    assets: Array.isArray(body.assets) ? body.assets.filter((item): item is string => typeof item === "string" && item.startsWith("/project-assets/")).slice(0, 30) : existing?.assets || [],
     createdAt: existing?.createdAt || new Date().toISOString(),
     updatedAt: new Date().toISOString()
   };
