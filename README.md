@@ -1,36 +1,37 @@
 # Codefolio
 
-A collection of things I've created.
+**A collection of things I've created.**
 
-Codefolio is an independent personal portfolio for showcasing projects, experiments and ideas brought to life. It is designed as a curated collection of work, with a private admin area for managing what appears on the public site. Visitors can browse published projects; they do not create or manage projects.
+Codefolio is an independent personal portfolio for projects, experiments and ideas. It presents a curated collection of work through an expressive, editorial interface. Visitors can explore published projects; the private studio is reserved for managing the collection.
 
-**Live site:** https://codefolio-arthurwilliamoneill-5356.vercel.app  
-**Admin:** https://codefolio-arthurwilliamoneill-5356.vercel.app/admin
+**Live portfolio:** https://codefolio-arthurwilliamoneill-5356.vercel.app  
+**Private studio:** https://codefolio-arthurwilliamoneill-5356.vercel.app/admin
 
-## Features
+## The experience
 
-- Responsive public portfolio and editorial homepage
-- Project collection with featured projects and publication status
-- Individual project pages at `/projects/[slug]`
-- Private admin sign-in at `/admin`
-- Create, edit, publish and unpublish projects
-- Project details including summaries, descriptions, categories, year, technologies, links and code
-- Project data stored in this GitHub repository at `data/projects.json`
-- Server-side admin authentication using a signed, HTTP-only session cookie
+- An immersive, typographic homepage with a dark editorial hero and a restrained warm-paper palette.
+- A responsive project collection with individually styled project artwork, categories, dates and summaries.
+- Dedicated project pages at `/projects/[slug]`.
+- Subtle motion and orbit artwork, with a stationary Command mark and reduced-motion support.
+- A private admin studio for creating, editing, publishing and unpublishing projects.
+- Project details can include a summary, description, category, year, technologies, external links, repository links and an optional public code sample.
+- Optional technology detection from a GitHub repository, pasted source or uploaded text files in the admin editor.
 
-## Technology
+The public site is a portfolio, not a visitor-facing project builder. Only published projects are shown publicly.
 
-- Next.js 15 with the App Router
-- React 19
+## Built with
+
+- Next.js App Router
+- React
 - TypeScript
-- Custom CSS
+- Custom responsive CSS
 - Lucide React icons
 - GitHub Contents API for project data persistence
 - Vercel for hosting and deployment
 
 ## Run locally
 
-Requires a supported Node.js release and npm.
+You will need Node.js and npm.
 
 ```bash
 git clone https://github.com/art-ship-it/Codefolio.git
@@ -41,7 +42,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-To create a production build locally:
+For a production build:
 
 ```bash
 npm run build
@@ -50,46 +51,46 @@ npm start
 
 ## Environment variables
 
-The admin and project publishing features require these server-side environment variables:
+The private studio and project-management API require server-side environment variables:
 
 | Variable | Purpose |
 | --- | --- |
-| `ADMIN_PASSWORD` | Password used to sign in to the private admin area |
-| `SESSION_SECRET` | Secret used to sign and verify admin session cookies |
-| `CODEFOLIO_GITHUB_TOKEN` | GitHub token with repository Contents read and write access, used to save project changes to `data/projects.json` |
+| `ADMIN_PASSWORD` | Password used to sign in to the private studio |
+| `SESSION_SECRET` | Cryptographic secret used to sign and verify admin session cookies |
+| `CODEFOLIO_GITHUB_TOKEN` | GitHub token used by the server to read and update `data/projects.json` |
 
-Add them to a local `.env.local` file for local development, or to the Vercel project's Environment Variables settings for hosted deployments. Keep all values private. Never commit `.env.local`, passwords, session secrets or access tokens.
+Add these to `.env.local` for local development or to the Codefolio project's Environment Variables in Vercel. Keep all values private. Never commit passwords, tokens, session secrets or `.env.local`.
 
 ## Managing projects
 
-1. Open the admin page at `/admin`.
-2. Sign in with the configured `ADMIN_PASSWORD`.
-3. Create or edit a project and add its details.
-4. Save it as a draft or publish it.
-5. Published projects appear on the public portfolio. Draft projects remain private.
+1. Open `/admin`.
+2. Sign in using the configured `ADMIN_PASSWORD`.
+3. Create a project or select an existing project to edit.
+4. Add the project details, links and technologies. The source tools can help identify technologies from supported source files or a repository.
+5. Save the project as a draft or publish it.
+6. Published projects appear in the public collection. Draft projects are not shown publicly.
 
-The admin API checks the signed admin session before allowing project reads or changes. Project changes are written to `data/projects.json` in this repository through the GitHub Contents API.
+Project records are stored in `data/projects.json` in this repository. The server uses the GitHub Contents API to persist changes. Admin routes require a valid signed session.
 
-## Deployment
+## Deploying with Vercel
 
-The application is built for Vercel.
+1. Import `art-ship-it/Codefolio` into Vercel.
+2. Use the repository root as the project root.
+3. Add `ADMIN_PASSWORD`, `SESSION_SECRET` and `CODEFOLIO_GITHUB_TOKEN` to the required deployment environments.
+4. Deploy with the standard Next.js settings.
 
-1. Import this repository into Vercel.
-2. Set the project root to the repository root.
-3. Add the three environment variables listed above to the environments you use.
-4. Deploy using the default Next.js build settings.
-
-A production deployment is currently available at the live site linked above.
+Vercel's GitHub integration is used to fetch source code for builds and deployments. The separate `CODEFOLIO_GITHUB_TOKEN` is used by the running application to persist project data; one does not replace the other.
 
 ## Repository structure
 
-- `app/` — public pages, admin interface and API routes
+- `app/` — public pages, project details, admin interface and API routes
 - `app/projects/[slug]/` — individual project pages
-- `app/api/` — authentication and project management endpoints
+- `app/admin/` — private studio and project editor
+- `app/api/` — authentication and project-management endpoints
 - `data/projects.json` — project collection
 - `lib/` — project data and authentication helpers
 - `public/` — static assets
 
 ## Licence
 
-This project is licensed under the MIT Licence. See [LICENSE](LICENSE) for the full text.
+MIT. See [LICENSE](LICENSE).
