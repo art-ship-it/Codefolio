@@ -2,6 +2,7 @@ import { getPublishedProjects } from "@/lib/projects";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import ShootTheFruit from "@/components/shoot-the-fruit";
 
 export const dynamicParams = true;
 
@@ -14,7 +15,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <article className="detail-content">
       <span className="eyebrow">{project.category} / {project.year}</span>
       <h1>{project.title}<span className="accent-dot">.</span></h1>
-      <p className="detail-summary">{project.summary}</p>
+      <p className="detail-summary">{project.summary || (slug === "shoot-the-fruit" ? "A quick-fire fruit clicking game, built with Pygame Zero." : "")}</p>
+      {slug === "shoot-the-fruit" && <ShootTheFruit />}
       {project.assets && project.assets.length > 0 && <section className="detail-project-assets" aria-label="Project images">{project.assets.map((src, index) => <figure key={src}><img src={src} alt={`${project.title} project image ${index + 1}`}/></figure>)}</section>}
       <div className="detail-rule"/>
       <div className="detail-description">{project.description.split("\n").map((line, i) => <p key={i}>{line}</p>)}</div>
