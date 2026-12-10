@@ -491,3 +491,24 @@ a{color:inherit;text-decoration:none}
 @media(prefers-reduced-motion:reduce){
   .folio-project h3 a svg{transition:none}
 }
+
+/* Shoot the fruit browser game */
+.fruit-game{margin:48px 0 58px;padding:26px;background:#20211f;color:#f1efe8}
+.fruit-game-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.fruit-game-kicker{font:9px var(--mono);letter-spacing:1.2px;color:#ef987c}
+.fruit-game-top h2{font-size:clamp(27px,4vw,38px);font-weight:500;letter-spacing:-1.5px;margin:9px 0 0}
+.fruit-game-score{display:grid;text-align:right;gap:2px}
+.fruit-game-score span{font:8px var(--mono);letter-spacing:1px;color:#99998f}
+.fruit-game-score strong{font:26px var(--mono);color:#ef987c}
+.fruit-game-instruction{font-size:12px;color:#aaa99f;margin:15px 0 20px}
+.fruit-game-stage{position:relative;width:100%;aspect-ratio:4/3;max-height:620px;overflow:hidden;background-color:#f1efe8;background-image:linear-gradient(#20211f0b 1px,transparent 1px),linear-gradient(90deg,#20211f0b 1px,transparent 1px);background-size:32px 32px;cursor:crosshair;touch-action:manipulation;user-select:none}
+.fruit-game-stage-label,.fruit-game-coordinate{position:absolute;left:15px;top:13px;font:8px var(--mono);letter-spacing:1px;color:#77766f;pointer-events:none}
+.fruit-game-coordinate{left:auto;top:auto;right:15px;bottom:13px}
+.fruit-game-apple{position:absolute;width:clamp(64px,12%,102px);height:auto;transform:translate(-50%,-50%);image-rendering:pixelated;cursor:crosshair;touch-action:manipulation}
+.fruit-game-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#20211feF;color:#f1efe8;gap:12px}
+.fruit-game-over>span{font:10px var(--mono);letter-spacing:2px;color:#ef987c}
+.fruit-game-over>strong{font-size:clamp(34px,7vw,58px);font-weight:500;letter-spacing:-2px}
+.fruit-game-over button{margin-top:8px;border:0;background:#ef6846;color:#171816;padding:13px 18px;font:10px var(--mono);letter-spacing:1px;cursor:pointer}
+.fruit-game-over button span{margin-left:15px}
+.fruit-game-note{font-size:10px;line-height:1.6;color:#aaa99f;margin:16px 0 0}
+@media(max-width:620px){.fruit-game{margin:34px -2px 42px;padding:17px}.fruit-game-stage{background-size:25px 25px}.fruit-game-apple{width:clamp(58px,17%,86px)}.fruit-game-top h2{font-size:28px}}
