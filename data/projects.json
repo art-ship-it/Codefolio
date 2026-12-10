@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "c372e965-d7f3-4894-8f10-12b2895e646b",
+    "title": "Shoot the fruit",
+    "slug": "shoot-the-fruit",
+    "summary": "",
+    "description": "",
+    "category": "Project",
+    "year": "2026",
+    "status": "published",
+    "featured": false,
+    "url": "",
+    "repository": "",
+    "technologies": [
+      "Python"
+    ],
+    "code": "",
+    "showCode": false,
+    "assets": [],
+    "createdAt": "2026-12-10T20:30:15.762Z",
+    "updatedAt": "2026-12-10T20:30:15.763Z"
+  }
+]
