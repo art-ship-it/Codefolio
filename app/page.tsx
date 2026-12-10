@@ -21,7 +21,7 @@ export default async function Home() {
           <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-orbit orbit-three"/>
           <div className="hero-art-core"><span>C</span><i/></div>
           <div className="hero-art-stamp">IDEAS<br/>INTO<br/><em>REALITY</em></div>
-          <div className="hero-art-bottom"><span>DESIGN · CODE · EXPERIMENT</span><span>51°30' N / 00°07' W</span></div>
+          <div className="hero-art-bottom"><span>DESIGN · CODE · EXPERIMENT</span><span>A WORK IN PROGRESS</span></div>
         </div>
       </div>
       <div className="hero-v2-index shell"><span>01 — A PERSONAL ARCHIVE</span><span>SCROLL TO DISCOVER <ArrowDownRight size={13}/></span></div>
