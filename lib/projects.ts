@@ -9,7 +9,7 @@ const DATA_URL = "https://raw.githubusercontent.com/art-ship-it/Codefolio/main/d
 
 export async function getProjects(): Promise<Project[]> {
   try {
-    const response = await fetch(DATA_URL, { next: { revalidate: 30 } });
+    const response = await fetch(DATA_URL, { cache: "no-store" });
     if (!response.ok) return [];
     const projects = await response.json();
     return Array.isArray(projects) ? projects : [];
