@@ -2,7 +2,7 @@ export type Project = {
   id: string; title: string; slug: string; summary: string; description: string;
   category: string; year: string; status: "draft" | "published";
   featured: boolean; url?: string; repository?: string; technologies: string[];
-  code?: string; createdAt: string; updatedAt: string;
+  code?: string; showCode?: boolean; createdAt: string; updatedAt: string;
 };
 
 const DATA_URL = "https://raw.githubusercontent.com/art-ship-it/Codefolio/main/data/projects.json";
@@ -17,5 +17,5 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function getPublishedProjects() {
-  return (await getProjects()).filter((project) => project.status === "published");
+  return (await getProjects()).filter(project => project.status === "published");
 }
