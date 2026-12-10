@@ -2,13 +2,13 @@
 
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, FileCode2, Github, Upload, WandSparkles } from "lucide-react";
+import { ArrowUpRight, FileCode2, Github, ImagePlus, Upload, WandSparkles, X } from "lucide-react";
 
 type Project = {
   id: string; title: string; slug: string; summary: string; description: string;
   status: "draft" | "published"; category: string; year: string;
   technologies: string[]; featured: boolean; url?: string; repository?: string;
-  code?: string; showCode?: boolean;
+  code?: string; showCode?: boolean; assets?: string[];
 };
 type SourceFile = { name: string; content: string };
 
@@ -67,7 +67,7 @@ export default function AdminStudio() {
   const [selectedId, setSelectedId] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [sourceFiles, setSourceFiles] = useState<SourceFile[]>([]);
+  const [sourceFiles, setSourceFiles] = useState<SourceFile[]>([]);\n  const [assetPaths, setAssetPaths] = useState<string[]>([]);\n  const [uploadingImages, setUploadingImages] = useState(false);
   const [selectedFile, setSelectedFile] = useState("");
   const [detectingRepo, setDetectingRepo] = useState(false);
   const router = useRouter();
@@ -135,7 +135,43 @@ export default function AdminStudio() {
       addTechnologies(detectFromSource(file.content, [file.name]));
     }
   }
-  async function detectRepository() {
+
+  async function uploadImages(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files || []);
+    event.target.value = "";
+    if (!form.slug.trim() || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(form.slug.trim())) {
+      setMessage("Add a valid project URL slug before uploading its images.");
+      return;
+    }
+    if (assetPaths.length + files.length > 30) { setMessage("A project can have up to 30 images."); return; }
+    setUploadingImages(true);
+    let added = 0;
+    for (const file of files) {
+      if (!file.type.startsWith("image/")) { setMessage(file.name + " is not an image."); continue; }
+      if (file.size > 3 * 1024 * 1024) { setMessage(file.name + " is larger than 3 MB."); continue; }
+      try {
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Could not read image."));
+          reader.onerror = () => reject(new Error("Could not read image."));
+          reader.readAsDataURL(file);
+        });
+        const response = await fetch("/api/projects/assets", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ slug: form.slug.trim().toLowerCase(), name: file.name, mime: file.type, data: dataUrl.split(",")[1] })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Upload failed.");
+        setAssetPaths(old => [...old, result.path]);
+        added++;
+      } catch (error) {
+        setMessage(error instanceof Error ? error.message : "Image upload failed.");
+      }
+    }
+    setUploadingImages(false);
+    if (added) setMessage(added + " project image(s) uploaded. Save the project to add them to its gallery.");
+  }
+\n  async function detectRepository() {
     const match = form.repository.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
     if (!match) { setMessage("Enter a valid public GitHub repository URL first."); return; }
     setDetectingRepo(true);
@@ -210,6 +246,12 @@ export default function AdminStudio() {
             <p className="source-warning">Files are read in your browser. Only the code sample you explicitly choose to publish is saved with this project. Other uploaded files are not stored.</p>
             <label>PASTE OR EDIT A CODE SAMPLE <textarea rows={7} value={form.code} onChange={e => analyseCode(e.target.value)} placeholder="Paste code here, or choose a file above…"/></label>
             <label className="check-label public-code-toggle"><input type="checkbox" checked={form.showCode} onChange={e => change("showCode", e.target.checked)}/> Display this code sample publicly on the project page</label>
+          </section>
+          <section className="source-panel project-assets-panel">
+            <div className="source-panel-heading"><ImagePlus size={17}/><div><strong>Project images & files</strong><small>Upload the real images your project uses, such as cat.png.</small></div></div>
+            <label className="file-picker"><ImagePlus size={17}/><span>{uploadingImages ? "Uploading images…" : "Choose project images"}<small>PNG, JPG, WEBP or GIF · up to 3 MB each</small></span><input type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif" disabled={uploadingImages} onChange={uploadImages}/></label>
+            {assetPaths.length > 0 && <div className="project-assets-grid">{assetPaths.map((path, index) => <div className="project-asset-item" key={path}><img src={path} alt={`Project asset ${index + 1}`}/><span title={path.split("/").pop()}>{path.split("/").pop()}</span><button type="button" aria-label="Remove image from project" onClick={() => setAssetPaths(old => old.filter(item => item !== path))}><X size={14}/></button></div>)}</div>}
+            <p className="source-warning">Images are stored in this project's GitHub repository under public/project-assets/{form.slug || "project"}/. Your project can reference them using their path, for example <code>/project-assets/{form.slug || "project"}/cat.png</code>. Save the project after uploading.</p>
           </section>
           <label>TECHNOLOGIES <input value={form.technologies} onChange={e => change("technologies", e.target.value)} placeholder="Detected automatically · edit as needed"/></label>
           <p className="form-note"><WandSparkles size={13}/> Technologies are suggested from your repository, file types and code. You can change them.</p>
