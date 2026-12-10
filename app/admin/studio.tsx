@@ -67,7 +67,8 @@ export default function AdminStudio() {
   const [selectedId, setSelectedId] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [sourceFiles, setSourceFiles] = useState<SourceFile[]>([]);\n  const [assetPaths, setAssetPaths] = useState<string[]>([]);\n  const [uploadingImages, setUploadingImages] = useState(false);
+  const [sourceFiles, setSourceFiles] = useState<SourceFile[]>([]);
+  const [assetPaths, setAssetPaths] = useState<string[]>([]);\n  const [uploadingImages, setUploadingImages] = useState(false);
   const [selectedFile, setSelectedFile] = useState("");
   const [detectingRepo, setDetectingRepo] = useState(false);
   const router = useRouter();
@@ -97,6 +98,7 @@ export default function AdminStudio() {
       technologies: (p.technologies || []).join(", "), code: p.code || "", showCode: Boolean(p.showCode)
     });
     setSourceFiles([]);
+    setAssetPaths(p.assets || []);
     setSelectedFile("");
     setMessage("");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -105,6 +107,7 @@ export default function AdminStudio() {
     setSelectedId("");
     setForm(empty);
     setSourceFiles([]);
+    setAssetPaths([]);
     setSelectedFile("");
     setMessage("");
   }
@@ -197,7 +200,8 @@ export default function AdminStudio() {
       ...form,
       technologies: form.technologies.split(",").map(x => x.trim()).filter(Boolean),
       code: form.showCode ? form.code.slice(0, 20000) : "",
-      showCode: form.showCode
+      showCode: form.showCode,
+      assets: assetPaths
     };
     const r = await fetch("/api/projects", {
       method: selectedId ? "PATCH" : "POST",
