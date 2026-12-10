@@ -53,7 +53,7 @@ function detectFromSource(source: string, filenames: string[] = []) {
     [/\bimport\s+SwiftUI\b|\bstruct\s+\w+\s*:\s*View/, "SwiftUI"],
     [/\bfunc\s+\w+\s*\(|\blet\s+\w+\s*=/, "Swift"],
     [/<html[\s>]|<!doctype html/i, "HTML"],
-    [/[.#][\w-]+\s*\{[^}]*\b(color|margin|padding|display)\s*:/s, "CSS"],
+    [/[.#][\w-]+\s*\{[^}]*\b(color|margin|padding|display)\s*:/, "CSS"],
     [/\bpackage\s+main\b|\bfunc\s+main\s*\(/, "Go"],
     [/\bfn\s+main\s*\(|\blet\s+mut\s+/, "Rust"]
   ];
