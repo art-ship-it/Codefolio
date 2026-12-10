@@ -15,7 +15,8 @@ Codefolio is an independent personal portfolio for projects, experiments and ide
 - Subtle motion and orbit artwork, with a stationary Command mark and reduced-motion support.
 - A private admin studio for creating, editing, publishing and unpublishing projects.
 - Project details can include a summary, description, category, year, technologies, external links, repository links and an optional public code sample.
-- Optional technology detection from a GitHub repository, pasted source or uploaded text files in the admin editor.\n- A dedicated project image uploader for real assets such as `cat.png`, `background.webp` and screenshots. Images are stored in `public/project-assets/<project-slug>/` in the GitHub repository, referenced by their public paths, used as project gallery covers and displayed in project detail pages.
+- Optional technology detection from a GitHub repository, pasted source or uploaded text files in the admin editor.
+- A dedicated project image uploader for real assets such as `cat.png`, `background.webp` and screenshots. Images are stored in `public/project-assets/<project-slug>/` in the GitHub repository, referenced by their public paths, used as project gallery covers and displayed in project detail pages.
 
 The public site is a portfolio, not a visitor-facing project builder. Only published projects are shown publicly.
 
@@ -70,7 +71,19 @@ Add these to `.env.local` for local development or to the Codefolio project's En
 5. Save the project as a draft or publish it.
 6. Published projects appear in the public collection. Draft projects are not shown publicly.
 
-Project records are stored in `data/projects.json` in this repository. The server uses the GitHub Contents API to persist changes. Admin routes require a valid signed session.\n\n### Project images and runtime assets\n\nUse the separate **Project images & files** uploader in the project editor for images that the project itself needs, rather than the source-code uploader. Supported formats are JPG, PNG, WEBP and GIF, up to 3 MB per image and 30 images per project. Uploads are written to `public/project-assets/<project-slug>/` in the repository and their paths are saved in the project's `assets` array. The first image is used as the portfolio card cover; all saved images are shown on the project detail page.\n\nA project hosted on Codefolio can reference an uploaded asset with a root-relative path, for example:\n\n```html\n<img src="/project-assets/cat-game/cat.png" alt="Cat">\n```\n\nFor a project running on a separate domain, use the Codefolio site's full origin before the same path. Image uploads require `CODEFOLIO_GITHUB_TOKEN` with permission to write repository contents. Each upload creates a repository commit and triggers the connected Vercel deployment.
+Project records are stored in `data/projects.json` in this repository. The server uses the GitHub Contents API to persist changes. Admin routes require a valid signed session.
+
+### Project images and runtime assets
+
+Use the separate **Project images & files** uploader in the project editor for images that the project itself needs, rather than the source-code uploader. Supported formats are JPG, PNG, WEBP and GIF, up to 3 MB per image and 30 images per project. Uploads are written to `public/project-assets/<project-slug>/` in the repository and their paths are saved in the project's `assets` array. The first image is used as the portfolio card cover; all saved images are shown on the project detail page.
+
+A project hosted on Codefolio can reference an uploaded asset with a root-relative path, for example:
+
+```html
+<img src="/project-assets/cat-game/cat.png" alt="Cat">
+```
+
+For a project running on a separate domain, use the Codefolio site's full origin before the same path. Image uploads require `CODEFOLIO_GITHUB_TOKEN` with permission to write repository contents. Each upload creates a repository commit and triggers the connected Vercel deployment.
 
 ## Deploying with Vercel
 
