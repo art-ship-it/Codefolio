@@ -58,7 +58,7 @@ The private studio and project-management API require server-side environment va
 | --- | --- |
 | `ADMIN_PASSWORD` | Password used to sign in to the private studio |
 | `SESSION_SECRET` | Cryptographic secret used to sign and verify admin session cookies |
-| `CODEFOLIO_GITHUB_TOKEN` | GitHub token used by the server to read and update `data/projects.json` |
+| `CODEFOLIO_GITHUB_TOKEN` | GitHub token used by the server to save `data/projects.json` and upload project images into `public/project-assets/` |
 
 Add these to `.env.local` for local development or to the Codefolio project's Environment Variables in Vercel. Keep all values private. Never commit passwords, tokens, session secrets or `.env.local`.
 
